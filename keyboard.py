@@ -9,6 +9,15 @@ courses=[
     {"id":5,"title":"Java"},
     {"id":6,"title":"Ruby"},
 ]
+def make_inline_keyboard(items : list[str], prefix:str):
+    builder=InlineKeyboardBuilder()
+    for index,item in enumerate(items):
+        builder.button(
+            text=item,
+            callback_data=f"{prefix}:{index}"
+        )
+    builder.adjust(1)
+    return builder.as_markup()
 def get_course_dynamic_keyboard():
     builder=InlineKeyboardBuilder()
     for course in courses:
