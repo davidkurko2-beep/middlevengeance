@@ -69,6 +69,11 @@ async def course_callback(callback : CallbackQuery):
         if course["id"]==course_id:
             selected_course=course
             break
+    if selected_course is None:
+        await callback.message.answer("Курс не найден")
+        await callback.answer()
+    await callback.message.answer(f"Ты выбрал курс: {selected_course['title']}")
+    await callback.answer()
 @dp.message()
 async def echo_handler(message: Message) -> None:
     """
