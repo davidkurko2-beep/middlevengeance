@@ -16,10 +16,10 @@ from keyboard import main_keyboard, menu_keyboard, get_inline_keyboard, get_cour
 load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN")
 dp = Dispatcher()
-# @dp.message(CommandStart())
-# async def command_start_handler(message: Message) -> None:
-#     await message.answer(f"Oi, {html.bold(message.from_user.full_name)}, you're officially in the book\n"
-#                          f"выбери действие", reply_markup=main_keyboard)
+@dp.message(CommandStart())
+async def command_start_handler(message: Message) -> None:
+    await message.answer(f"Oi, {html.bold(message.from_user.full_name)}, you're officially in the book\n"
+                         f"выбери действие", reply_markup=main_keyboard)
 #
 #
 # @dp.callback_query(F.data.startswith("course_"))
@@ -36,17 +36,17 @@ dp = Dispatcher()
 #         await callback.answer()
 #     await callback.message.answer(f"Ты выбрал курс: {selected_course['title']}")
 #     await callback.answer()
-@dp.message()
-async def echo_handler(message: Message) -> None:
-    """
-    Handler will forward receive a message back to the sender
-
-    By default, message handler will handle all message types (like a text, photo, sticker etc.)
-    """
-    try:
-        await message.send_copy(chat_id=message.chat.id)
-    except TypeError:
-        await message.answer("🐶🐶🐶🐶")
+# @dp.message()
+# async def echo_handler(message: Message) -> None:
+#     """
+#     Handler will forward receive a message back to the sender
+#
+#     By default, message handler will handle all message types (like a text, photo, sticker etc.)
+#     """
+#     try:
+#         await message.send_copy(chat_id=message.chat.id)
+#     except TypeError:
+#         await message.answer("🐶🐶🐶🐶")
 async def main() -> None:
     bot = Bot(token=TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp.include_router(food_router)
