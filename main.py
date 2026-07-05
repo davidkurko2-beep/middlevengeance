@@ -8,10 +8,10 @@ from aiogram import Bot, Dispatcher, html, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.filters import CommandStart, Command
-from aiogram.types import Message, FSInputFile
+from aiogram.types import Message, FSInputFile, CallbackQuery
 from dotenv import  load_dotenv
 
-from keyboard import main_keyboard, menu_keyboard
+from keyboard import main_keyboard, menu_keyboard, get_inline_keyboard, get_course_dynamic_keyboard
 
 load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN")
@@ -46,7 +46,13 @@ async  def message_otkazano(message: Message):
 async  def message_pro_knigu(message: Message):
     photo = FSInputFile("media/Снимок экрана 2026-05-10 171928.png")
     await message.answer_photo(photo =photo)
-
+@dp.message(F.text=="Меню")
+async def message_hello(message : Message):
+    await message.answer("vi v menu \n"
+                         "kursi", reply_markup=get_course_dynamic_keyboard())
+# @dp.callback_query(F.data=="course_python")
+# async def callback_course_python(callback : CallbackQuery):
+#     await
 @dp.message(F.text() == "как убрать себя из книги")
 async  def message_remove_yourself(message: Message):
     await message.answer_photo(photo="https://avatars.mds.yandex.net/i?id=bd7c4c5f0ae8e76063352e4d373ba3eb_l-10521504-images-thumbs&n=13",)
