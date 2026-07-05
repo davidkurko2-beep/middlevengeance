@@ -32,7 +32,7 @@ async def food_callback_handler(callback:CallbackQuery,state:FSMContext):
 @router.callback_query(StateFilter(OrderFood.choosing_name),F.data.startswith("size"))
 async def food_callback_handler(callback:CallbackQuery,state:FSMContext):
     size_index=int(callback.data.split(":")[1])
-    size_name=available_food_names[size_index]
+    size_name=available_food_sizes[size_index]
     user_data = await state.get_data()
     food_name=user_data["food_name"]
     await callback.message.edit_text(
